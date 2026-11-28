@@ -125,9 +125,9 @@ void uart_init() {
     USART2->CR2 = 0; 
     USART2->CR3 = 0;
 
-    // switch USART1 clk to system clock
-    RCC->CFGR3 &= ~(RCC->CFGR3 & ~RCC_CFGR3_USART1SW)
-           | RCC_CFGR3_USART1SW_SYSCLK;
+    // switch USART clk to system clock
+    RCC->CFGR3 &= ~(RCC->CFGR3 & RCC_CFGR3_USART1SW);
+    RCC->CFGR3 |= RCC_CFGR3_USART1SW_SYSCLK;
 
     /* === USART for FSO ===
      * match USB and FSO baudrates to simplify things.

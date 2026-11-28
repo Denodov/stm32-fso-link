@@ -8,6 +8,7 @@
 #include "../drivers/dac.h"
 #include "../drivers/comp.h"
 #include "../../chat/chat.h"
+#include "../../chat/framing.h"
 
 static void system_init(void) {
     // PB3 is set on bits 6-7 
@@ -19,14 +20,26 @@ static void system_init(void) {
     SysTick_Config(SystemCoreClock / 1000u);
 }
 
+    static void send_framed(const uint8_t *p, size_t n) {
+        uint8_t wire[16];
+        size_t wlen = 0;
+        if (frame_encode(p, n, wire, sizeof(wire), &wlen) == 0) {
+            for (size_t i = 0; i < wlen; i++) uart1_write_byte(wire[i]);
+        }
+}
+
 int main(void) {
     clock_init();
     system_init(); 
     uart_init();
     dac_init();
+    delay(5); // let DAC settle
     comp_init();
 
-    while(true) {
-        chat_poll();
+// main loop
+    while (true) {
+        const uint8_t u = 'U';                 // 0x55
+        send_framed(&u, 1);                    // on the wire: 02 55 00
+        delay(20);                             // gap so the scope can trigger on each frame
     }
 }

@@ -1,4 +1,7 @@
 #include "stm32f303x8.h"
+#include "uart.h"
+#include <stdint.h>
+#include "dac.h"
 
 /* MCP6021 output   -> noninverting COMP2 input (PA7)
  * Threshold (DAC) -> inverting COMP2 input

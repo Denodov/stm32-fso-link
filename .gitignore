@@ -39,3 +39,8 @@ Thumbs.db
 *.typ
 *.txt
 *.svg
+
+# temp 
+waveforms/
+docs/report
+chat/app/

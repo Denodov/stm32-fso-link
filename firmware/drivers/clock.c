@@ -51,13 +51,15 @@ int clock_init(void) {
 
     SystemCoreClockUpdate(); // system clock now 64MHz
 
-    // Clock enable:
+    /* Clock enable: */
     RCC->AHBENR |= RCC_AHBENR_GPIOAEN;    // GPIO A
     RCC->AHBENR |= RCC_AHBENR_GPIOBEN;    // GPIO B
     RCC->APB2ENR |= RCC_APB2ENR_USART1EN; // USART1
     RCC->APB1ENR |= RCC_APB1ENR_USART2EN; // USART2 
     RCC->APB1ENR |= RCC_APB1ENR_DAC2EN;   // DAC2
     RCC->APB2ENR |= RCC_APB2ENR_SYSCFGEN; // COMP
+    RCC->AHBENR |= RCC_AHBENR_ADC12EN;    // ADC
+    RCC->APB2ENR |= RCC_APB2ENR_TIM1EN;   // TIM 1
 
     return 0; 
 }

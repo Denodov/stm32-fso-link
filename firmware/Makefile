@@ -27,6 +27,8 @@ C_SOURCES = src/main.c \
             drivers/uart.c \
 			drivers/dac.c \
 			drivers/comp.c \
+			drivers/adc.c \
+			drivers/servo.c \
             src/ring_buffer.c
 
 CHAT_SOURCES = $(CHAT)/chat.c \

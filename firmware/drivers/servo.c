@@ -35,7 +35,7 @@ void servo_init(void) {
 
     // default
     TIM1->CCR1 = SERVO_CENTER;
-    TIM1->CCR4 = SERVO_CENTER;
+    TIM1->CCR4 = SERVO_CENTER; 
 
     // enable compare preload
     TIM1->CCMR1 &= ~(TIM_CCMR1_OC1M);

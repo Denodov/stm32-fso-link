@@ -43,6 +43,7 @@ Thumbs.db
 # temp 
 waveforms/
 docs/report
+docs/optical-link-fsm-current.pdf
 
 # KiCad temp files 
 hardware/.history/

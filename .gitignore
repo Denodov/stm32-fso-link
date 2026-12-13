@@ -43,4 +43,8 @@ Thumbs.db
 # temp 
 waveforms/
 docs/report
-chat/app/
+
+# KiCad temp files 
+hardware/.history/
+*.kicad_prl
+*.lck

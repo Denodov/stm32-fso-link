@@ -2,6 +2,8 @@
 
 **A bidirectional free-space optical communication link using STM32 microcontrollers and Raspberry Pi.**
 
+![Finished communication nodes](docs/finished_nodes.jpg)
+
 ## Chat and link statistics
 
 Flash the current firmware to both boards. On each computer, install Python's

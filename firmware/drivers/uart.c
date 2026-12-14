@@ -134,7 +134,8 @@ void uart_init() {
      * set baudrate to 115200
      * USART1 is on APB2, so clock freq. = 64MHz
      * 64MHz/115200 = ~556 = 22C */
-    USART1->BRR = (0x22c); 
+    // USART1->CR1 |= USART_CR1_OVER8;
+    USART1->BRR = (0x22C); 
     // USART1->BRR = (0x1A0B); // 9600
 
     /* === USART for USB ===
